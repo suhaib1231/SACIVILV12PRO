@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA CIVIL | Eng. Suhaib Al-Naimi (Pro v11 - Full PDF Export)</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <!-- html2pdf Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: #ecf0f1;
+            --paper: #ffffff;
+            --text: #2c3e50;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 60px;
+            direction: ltr;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a252f, #2c3e50);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        header h1 { font-size: 3rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+        header p { font-size: 1.2rem; opacity: 0.8; font-weight: 300; }
+
+        /* Navigation */
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-btn {
+            padding: 18px 20px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+        }
+
+        .btn-beam { background: linear-gradient(45deg, #3498db, #2980b9); color: white; border-radius: 50px; }
+        .btn-beam:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(41, 128, 185, 0.4); }
+        
+        .btn-col { background: linear-gradient(45deg, #8e44ad, #9b59b6); color: white; border-radius: 50px; border: 2px solid #fff; }
+        .btn-col:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(142, 68, 173, 0.4); }
+
+        .btn-slab, .btn-foot { background-color: #95a5a6; color: white; }
+        .btn-slab:hover, .btn-foot:hover { background-color: #7f8c8d; }
+
+        /* Main Tool Card */
+        .tool-card {
+            background: var(--paper);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            display: none;
+            animation: slideIn 0.4s ease-out;
+            direction: ltr;
+            position: relative; /* For Watermark positioning */
+        }
+        .tool-card.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .sub-title { font-size: 1.2rem; color: var(--secondary); margin: 30px 0 15px 0; font-weight: 500; }
+
+        /* Forms */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.85rem; }
+        .form-group input {
+            width: 100%; padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1); }
+        .form-group input.manual-input { background-color: #fffbe6; border: 1px solid #f39c12; font-weight: bold; }
+        .form-group select {
+            width: 100%; padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fff;
+        }
+
+        .action-buttons { display: flex; gap: 15px; margin-top: 10px; }
+        .calc-btn {
+            flex: 2; padding: 16px;
+            background-color: var(--primary);
+            color: white; font-size: 1.3rem; font-weight: bold;
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .calc-btn:hover { background-color: #1a252f; }
+        
+        .pdf-btn {
+            flex: 1; padding: 16px;
+            background-color: #e74c3c;
+            color: white; font-size: 1.2rem; font-weight: bold;
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .pdf-btn:hover { background-color: #c0392b; }
+
+        .reset-btn {
+            flex: 1; padding: 16px;
+            background-color: #95a5a6;
+            color: white; font-size: 1.2rem; font-weight: bold;
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .reset-btn:hover { background-color: #7f8c8d; }
+
+        /* Choice Container */
+        .choice-container {
+            background: #f4f6f7;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .choice-option { flex: 1; min-width: 250px; position: relative; }
+        .choice-option input[type="radio"] { display: none; }
+        .choice-label {
+            display: block;
+            padding: 15px;
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .choice-option input:checked + .choice-label {
+            border-color: var(--accent);
+            background-color: #eaf2f8;
+            color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .choice-desc { font-size: 0.85rem; color: #7f8c8d; font-weight: normal; display: block; margin-top: 5px; }
+
+        /* Manual Calculation Steps - LTR STYLE */
+        .manual-calc-area { 
+            margin-top: 30px; 
+            display: none; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            padding: 30px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            direction: ltr;
+        }
+        
+        .logic-section {
+            margin-bottom: 30px;
+            border-bottom: 2px dashed #eee;
+            padding-bottom: 20px;
+        }
+        .logic-section:last-child { border-bottom: none; }
+
+        .logic-header {
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .logic-header span { background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; margin-right: 10px; }
+
+        .math-block {
+            font-family: 'Courier Prime', monospace; 
+            background: #fafafa;
+            border-left: 4px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #333;
+            text-align: left;
+            direction: ltr;
+        }
+        .math-step { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .math-step.desc { color: #666; }
+        .math-step.val { font-weight: bold; color: var(--text); }
+        .math-formula { display: block; margin-bottom: 8px; color: #2980b9; font-weight: bold; }
+        
+        .decision-box {
+            background-color: #e8f6f3;
+            border: 1px solid #a2d9ce;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #0e6251;
+            text-align: left;
+        }
+        .decision-box.warning {
+            background-color: #fef9e7;
+            border: 1px solid #f1c40f;
+            color: #7d6608;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background-color: #fadbd8;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 5px solid #e74c3c;
+            display: none;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.2);
+        }
+
+        /* RESULTS */
+        .results-wrapper { display: none; margin-top: 40px; }
+        .results-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        .result-box { background: white; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .result-header { background: var(--primary); color: white; padding: 15px; font-weight: bold; font-size: 1.2rem; text-align: center; }
+        .result-header.double { background: var(--warning); }
+        .result-header.purple { background: #8e44ad; }
+        .result-content { padding: 20px; }
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; min-width: 300px; }
+        td { padding: 12px 5px; border-bottom: 1px solid #eee; }
+        .label-col { font-weight: 600; color: #555; text-transform: uppercase; font-size: 0.9rem; }
+        .val-col { font-weight: bold; text-align: right; color: #2c3e50; font-size: 1.1rem; }
+        .big-val { font-size: 1.2rem; color: var(--text); font-weight: 700; margin-bottom: 5px; }
+        .sub-val { font-size: 0.85rem; color: #7f8c8d; display: block; }
+        .section-check-box { margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd; text-align: center; }
+        .check-status { font-size: 1.5rem; font-weight: 800; padding: 10px 20px; display: inline-block; border-radius: 6px; margin-top: 5px; }
+        .status-ok { color: white; background-color: var(--success); }
+        .status-no { color: white; background-color: var(--danger); }
+        .check-details { font-size: 0.9rem; color: #666; margin-top: 5px; }
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid-2-col { grid-template-columns: 1fr; } }
+        .helper-text { display: block; font-size: 0.75rem; color: #888; margin-top: 4px; }
+
+        /* --- COLUMN CANVAS STYLES --- */
+        .canvas-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- WATERMARK STYLES (PDF Only) --- */
+        .watermark-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 4rem;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.04); /* Very light */
+            pointer-events: none; /* Click through */
+            z-index: 0;
+            white-space: nowrap;
+            text-align: center;
+            line-height: 1.2;
+            display: none; /* Hidden by default, shown only for PDF export */
+        }
+        .watermark-sub {
+            font-size: 1.5rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body { background-color: white; color: black; padding: 0; }
+            header, .nav-container, .choice-container, .action-buttons, .helper-text, .nav-btn { display: none !important; }
+            .tool-card { box-shadow: none; border: none; padding: 0; display: block !important; margin: 0; }
+            .result-box { border: 1px solid #000; box-shadow: none; page-break-inside: avoid; }
+            .result-header { background-color: #ddd !important; color: #000 !important; border-bottom: 2px solid #000; }
+            .manual-calc-area { border: 2px solid #000; padding: 0; box-shadow: none; }
+            .math-block { border: 1px solid #eee; background: white; color: black; font-size: 10pt; direction: ltr !important; }
+            .decision-box { border: 1px solid black; background: none; padding: 5px; color: black; font-weight: bold; direction: ltr !important; }
+            .section-title { border-bottom: 2px solid #000; }
+            .table-responsive { overflow: visible; }
+            #slab-tool, #foot-tool { display: none !important; }
+            #beam-tool, #col-tool { display: block !important; }
+            #finalResults, #manualSteps, #colFinalResults, #colManualSteps { display: block !important; }
+            .canvas-container { border: 1px solid #ccc; background: white; }
+            .watermark-overlay { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SA CIVIL</h1>
+        <p>Developed by Eng. Suhaib Al-Naimi (Pro v11 - Full PDF Export)</p>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn btn-beam" onclick="showTool('beam-tool')">Beam Design</button>
+        <button class="nav-btn btn-col" onclick="showTool('col-tool')">Column Design</button>
+        <button class="nav-btn btn-slab" onclick="showTool('slab-tool')">Slab Tool</button>
+        <button class="nav-btn btn-foot" onclick="showTool('foot-tool')">Footing Tool</button>
+    </div>
+
+    <!-- BEAM DESIGN TOOL -->
+    <div id="beam-tool" class="tool-card active">
+        <!-- Watermark (Hidden normally, visible in PDF/Print) -->
+        <div id="beam-watermark" class="watermark-overlay">
+            <div>SA CIVIL</div>
+            <div style="font-size: 2rem;">Eng. Suhaib Al-Naimi</div>
+            <div class="watermark-sub" id="beam-watermark-date">Date: </div>
+        </div>
+
+        <h2 class="section-title">RC Beam Design (ACI 318-19)</h2>
+        
+        <form onsubmit="calculateDesign(event)">
+            
+            <!-- SECTION 1: LOAD ANALYSIS -->
+            <h4 class="sub-title" style="color: var(--warning);">1. Load Analysis (Auto-Fill)</h4>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Use this section to auto-fill Mu & Vu. Or <strong>skip it</strong> and enter values manually in Section 3.</p>
+            <div class="choice-container" style="margin-bottom: 20px;">
+                <div class="choice-option">
+                    <input type="radio" name="supportType" id="supSimply" value="simply" checked onchange="updateAppliedMoment()">
+                    <label for="supSimply" class="choice-label">Simply Supported</label>
+                </div>
+                <div class="choice-option">
+                    <input type="radio" name="supportType" id="supCont" value="continuous" onchange="updateAppliedMoment()">
+                    <label for="supCont" class="choice-label">Continuous</label>
+                </div>
+                <div class="choice-option">
+                    <input type="radio" name="supportType" id="supCanti" value="cantilever" onchange="updateAppliedMoment()">
+                    <label for="supCanti" class="choice-label">Cantilever</label>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group"><label>Span Length (L) [m]</label><input type="number" id="spanL" step="0.1" value="5.0" onchange="updateAppliedMoment()"></div>
+                <div class="form-group"><label>Load Type</label>
+                    <select id="loadType" onchange="updateAppliedMoment()">
+                        <option value="udl">Uniform Distributed Load (w) [kN/m]</option>
+                        <option value="point">Point Load (P) [kN]</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Load Value (w or P)</label><input type="number" id="loadVal" step="0.1" value="50" onchange="updateAppliedMoment()"></div>
+            </div>
+
+            <hr style="border:0; border-top:1px solid #eee; margin: 30px 0;">
+
+            <!-- SECTION 2: GEOMETRY & MATERIAL -->
+            <h4 class="sub-title">2. Geometry & Material</h4>
+            <div class="form-grid">
+                <div class="form-group"><label>Width (b) [mm]</label><input type="number" id="b" required value="300"></div>
+                <div class="form-group"><label>Total Height (h) [mm]</label><input type="number" id="h" required value="500"></div>
+                <div class="form-group"><label>Effective Depth (d) [mm]</label><input type="number" id="d" required value="435"></div>
+                <div class="form-group"><label>Clear Cover [mm]</label><input type="number" id="cover" required value="40"></div>
+                <div class="form-group"><label>Dist. to Top Steel (d') [mm]</label><input type="number" id="d_prime" required value="65"></div>
+                <div class="form-group"><label>Concrete Strength (f'c) [MPa]</label><input type="number" id="fc" required value="28" step="0.1"></div>
+                <div class="form-group"><label>Steel Yield (fy) [MPa]</label><input type="number" id="fy" required value="420"></div>
+            </div>
+
+            <!-- SECTION 3: DESIGN FORCES -->
+            <h4 class="sub-title" style="color: var(--primary);">3. Design Forces (Mu & Vu)</h4>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Factored Moment (Mu) [kN.m]</label>
+                    <input type="number" id="mu" required value="0" step="0.1" class="manual-input">
+                    <span class="helper-text">Auto-filled OR Manual Input.</span>
+                </div>
+                <div class="form-group">
+                    <label>Factored Shear (Vu) [kN]</label>
+                    <input type="number" id="vu" required value="0" step="0.1" class="manual-input">
+                    <span class="helper-text">Auto-filled OR Manual Input.</span>
+                </div>
+                <div class="form-group"><label>Bottom Bar Dia (Ø) [mm]</label><input type="number" id="barDiaBot" required value="20"></div>
+                <div class="form-group"><label>Top Bar Dia (Ø) [mm]</label><input type="number" id="barDiaTop" required value="20"></div>
+                <div class="form-group"><label>Stirrup Dia (Ø) [mm]</label><input type="number" id="stirrupDia" required value="10"></div>
+            </div>
+
+            <!-- DESIGN TYPE SELECTION -->
+            <h4 class="sub-title">4. Select Design Type</h4>
+            <div class="choice-container">
+                <div class="choice-option">
+                    <input type="radio" name="designType" id="typeSingle" value="single" checked>
+                    <label for="typeSingle" class="choice-label">Singly Reinforced</label>
+                </div>
+                <div class="choice-option">
+                    <input type="radio" name="designType" id="typeDouble" value="double">
+                    <label for="typeDouble" class="choice-label">Doubly Reinforced</label>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="calc-btn">Run Analysis</button>
+                <button type="button" class="pdf-btn" onclick="exportBeamPDF()">Export PDF</button>
+                <button type="button" class="reset-btn" onclick="resetForm()">Reset</button>
+            </div>
+        </form>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" class="alert-box"></div>
+
+        <!-- Manual Calculation Steps -->
+        <div id="manualSteps" class="manual-calc-area">
+            <h3 style="margin-bottom:20px; font-size:1.5rem; color:var(--primary); text-align:center;">📝 Beam Design Calculation Sheet</h3>
+            <div id="stepContent"></div>
+        </div>
+
+        <!-- Final Results Dashboard -->
+        <div id="finalResults" class="results-wrapper">
+            <h3 class="section-title">Final Design Summary</h3>
+            
+            <div class="grid-2-col">
+                <!-- Longitudinal Steel Results -->
+                <div class="result-box">
+                    <div class="result-header" id="flexureHeader">Reinforcement Results</div>
+                    <div class="result-content">
+                        <div class="table-responsive">
+                            <table>
+                                <tr><td class="label-col">Design Mode</td><td class="val-col" id="resMode" style="font-weight:bold; color:var(--accent)"></td></tr>
+                                <tr id="rowTopBar"><td class="label-col">TOP bar</td><td class="val-col" id="resAsPrime"></td></tr>
+                                <tr><td class="label-col">Bottom bar</td><td class="val-col" id="resAsTotal"></td></tr>
+                                <tr><td class="label-col">Depth of Block (a)</td><td class="val-col" id="resA"></td></tr>
+                                <tr><td class="label-col">Strain (&epsilon;<sub>t</sub>)</td><td class="val-col" id="resEps"></td></tr>
+                                <tr><td class="label-col">Dev. Length (L<sub>d</sub>)</td><td class="val-col" id="resLd"></td></tr>
+                            </table>
+                        </div>
+                        
+                        <div id="barsDisplayArea"></div>
+                        <div id="layerCheckArea" style="margin-top:10px; font-size:0.9rem; padding:10px; background:#fffbe6; border:1px dashed #f39c12; border-radius:4px; display:none;"></div>
+
+                        <div class="section-check-box">
+                            <div style="font-size:0.9rem; text-transform:uppercase; color:#7f8c8d;">Section Capacity Check</div>
+                            <div id="checkStatus"></div>
+                            <div id="checkDetails" class="check-details"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Shear Results -->
+                <div class="result-box">
+                    <div class="result-header">Shear Reinforcement (Stirrups)</div>
+                    <div class="result-content">
+                        <div class="table-responsive">
+                            <table>
+                                <tr><td class="label-col">Concrete Capacity (&phi;V<sub>c</sub>)</td><td class="val-col" id="resVc"></td></tr>
+                                <tr><td class="label-col">Req. Steel Shear (V<sub>s</sub>)</td><td class="val-col" id="resVs"></td></tr>
+                                <tr><td class="label-col">Max. Shear Check</td><td class="val-col" id="resVsMax"></td></tr>
+                            </table>
+                        </div>
+                        <hr>
+                        <p style="text-align: center; margin-top: 10px; color:#7f8c8d;">Stirrup Details:</p>
+                        <div class="big-val" id="resStirrups"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COLUMN DESIGN TOOL (PDF & LTR) -->
+    <div id="col-tool" class="tool-card">
+        <!-- Watermark (Hidden normally, visible in PDF/Print) -->
+        <div id="col-watermark" class="watermark-overlay">
+            <div>SA CIVIL</div>
+            <div style="font-size: 2rem;">Eng. Suhaib Al-Naimi</div>
+            <div class="watermark-sub" id="col-watermark-date">Date: </div>
+        </div>
+
+        <h2 class="section-title">RC Column Design (ACI 318-19)</h2>
+        
+        <form onsubmit="calculateColumn(event)">
+            
+            <h4 class="sub-title" style="color: var(--warning);">1. Column Loads</h4>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Factored Axial Load (P<sub>u</sub>) [kN]</label>
+                    <input type="number" id="colPu" required step="1" value="1500">
+                </div>
+                <div class="form-group">
+                    <label>Factored Moment (M<sub>u</sub>) [kN.m]</label>
+                    <input type="number" id="colMu" required step="0.1" value="0">
+                    <span class="helper-text">Note: Auto-calc assumes Short Column & Pure Comp. mainly.</span>
+                </div>
+            </div>
+
+            <hr style="border:0; border-top:1px solid #eee; margin: 30px 0;">
+
+            <h4 class="sub-title">2. Geometry & Material</h4>
+            <div class="form-grid">
+                <div class="form-group"><label>Width (b) [mm]</label><input type="number" id="colb" required value="300"></div>
+                <div class="form-group"><label>Depth (h) [mm]</label><input type="number" id="colh" required value="300"></div>
+                <div class="form-group"><label>Length (L) [m]</label><input type="number" id="colL" required value="3.0"></div>
+                <div class="form-group"><label>Clear Cover [mm]</label><input type="number" id="colCover" required value="40"></div>
+                <div class="form-group"><label>Concrete (f'c) [MPa]</label><input type="number" id="colfc" required value="28"></div>
+                <div class="form-group"><label>Steel (fy) [MPa]</label><input type="number" id="colfy" required value="420"></div>
+            </div>
+
+            <h4 class="sub-title">3. Reinforcement Properties</h4>
+            <div class="form-grid">
+                <div class="form-group"><label>Main Bar Dia (Ø) [mm]</label><input type="number" id="colBarDia" required value="20"></div>
+                <div class="form-group"><label>Tie Dia (Ø) [mm]</label><input type="number" id="colTieDia" required value="10"></div>
+                <!-- NEW INPUT: Steel Ratio -->
+                <div class="form-group">
+                    <label>Target Steel Ratio (&rho;<sub>g</sub>)</label>
+                    <input type="number" id="colRho" required step="0.001" value="0.010" style="direction:ltr; text-align:right;">
+                    <span class="helper-text">Code Min is usually 0.01. Used to preliminary design.</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="calc-btn">Run Column Analysis</button>
+                <button type="button" class="pdf-btn" onclick="exportColumnPDF()">Export PDF</button>
+                <button type="button" class="reset-btn" onclick="resetColumnForm()">Reset</button>
+            </div>
+        </form>
+
+        <!-- Column Error Alert -->
+        <div id="colErrorAlert" class="alert-box"></div>
+
+        <!-- Column Steps (LTR) -->
+        <div id="colManualSteps" class="manual-calc-area">
+            <h3 style="margin-bottom:20px; font-size:1.5rem; color:var(--primary); text-align:center;">📝 Column Calculation Sheet</h3>
+            <div id="colStepContent"></div>
+        </div>
+
+        <!-- Column Results (TABLE STYLE) -->
+        <div id="colFinalResults" class="results-wrapper">
+            <h3 class="section-title">Column Design Summary</h3>
+            
+            <div class="canvas-container">
+                <canvas id="colCanvas" width="300" height="300"></canvas>
+            </div>
+            <div id="colSpacingAlert" style="font-size:0.9rem; color:var(--danger); text-align:center; display:none; margin-bottom:20px;"></div>
+            
+            <div class="grid-2-col">
+                <!-- Capacity Section (Table) -->
+                <div class="result-box">
+                    <div class="result-header purple">Capacity & Slenderness</div>
+                    <div class="result-content">
+                        <div class="table-responsive">
+                            <table>
+                                <tr><td class="label-col">Column Dimension</td><td class="val-col" id="colResDim"></td></tr>
+                                <tr><td class="label-col">Slenderness (kL/r)</td><td class="val-col" id="colResSlenderness"></td></tr>
+                                <tr><td class="label-col">Section Condition</td><td class="val-col" id="colResCondition"></td></tr>
+                                <tr><td class="label-col">Nominal Axial (P<sub>n</sub>)</td><td class="val-col" id="colResPn"></td></tr>
+                                <tr><td class="label-col">Design Capacity (&phi;P<sub>n</sub>)</td><td class="val-col" id="colResPhiPn"></td></tr>
+                            </table>
+                        </div>
+                        <div id="colCheckStatus" style="text-align:center; margin-top:20px;"></div>
+                    </div>
+                </div>
+
+                <!-- Reinforcement Details (Table - LIKE BEAMS) -->
+                <div class="result-box">
+                    <div class="result-header purple">Reinforcement Details</div>
+                    <div class="result-content">
+                        <div class="table-responsive">
+                            <table>
+                                <tr><td class="label-col">Calculated Bars (N)</td><td class="val-col" id="colResNumBars"></td></tr>
+                                <tr><td class="label-col">Bar Diameter</td><td class="val-col" id="colResBarDia"></td></tr>
+                                <tr><td class="label-col">Steel Area (Ast)</td><td class="val-col" id="colResAst"></td></tr>
+                                <tr><td class="label-col">Provided Ratio (&rho;<sub>g</sub>)</td><td class="val-col" id="colResRho"></td></tr>
+                                <tr><td class="label-col">Design Control</td><td class="val-col" id="colResControl" style="font-size:0.9rem; color:#555;"></td></tr>
+                            </table>
+                        </div>
+                        <hr>
+                        <p style="text-align: center; margin-top: 10px; color:#7f8c8d;">Selected Bars:</p>
+                        <div class="big-val" id="colResBarsText"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-box" style="margin-top:20px;">
+                <div class="result-header purple">Ties (Transverse Reinforcement)</div>
+                <div class="result-content">
+                    <div class="table-responsive">
+                        <table>
+                            <tr><td class="label-col">Ag (Gross Area)</td><td class="val-col" id="colResAg"></td></tr>
+                        </table>
+                    </div>
+                    <hr>
+                    <p style="text-align: center; margin-top: 10px; color:#7f8c8d;">Tie Details:</p>
+                    <div class="big-val" id="colResTies"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Placeholders -->
+    <div id="slab-tool" class="tool-card"><h2>Slab Tool</h2><p>Under Development.</p></div>
+    <div id="foot-tool" class="tool-card"><h2>Footing Tool</h2><p>Under Development.</p></div>
+
+    <script>
+        // ================= GENERAL NAVIGATION =================
+        function showTool(id) {
+            document.querySelectorAll('.tool-card').forEach(t => {
+                t.classList.remove('active');
+                t.style.display = 'none';
+            });
+            document.getElementById(id).classList.add('active');
+            document.getElementById(id).style.display = 'block';
+            
+            // Reset views
+            document.getElementById('finalResults').style.display = 'none';
+            document.getElementById('manualSteps').style.display = 'none';
+            document.getElementById('errorAlert').style.display = 'none';
+            document.getElementById('colFinalResults').style.display = 'none';
+            document.getElementById('colManualSteps').style.display = 'none';
+            document.getElementById('colErrorAlert').style.display = 'none';
+        }
+
+        // ================= BEAM LOGIC =================
+        function resetForm() {
+            document.querySelector('form').reset();
+            document.getElementById('mu').value = 0;
+            document.getElementById('vu').value = 0;
+            updateAppliedMoment();
+            document.getElementById('finalResults').style.display = 'none';
+            document.getElementById('manualSteps').style.display = 'none';
+            document.getElementById('errorAlert').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function updateAppliedMoment() {
+            let L = parseFloat(document.getElementById('spanL').value);
+            let loadType = document.getElementById('loadType').value;
+            let loadVal = parseFloat(document.getElementById('loadVal').value);
+            let supportType = document.querySelector('input[name="supportType"]:checked').value;
+
+            let M_kNm = 0;
+            let V_kN = 0;
+
+            if (isNaN(L) || isNaN(loadVal)) return;
+
+            if (loadType === 'udl') {
+                if (supportType === 'simply') { M_kNm = (loadVal * Math.pow(L, 2)) / 8; V_kN = (loadVal * L) / 2; }
+                else if (supportType === 'continuous') { M_kNm = (loadVal * Math.pow(L, 2)) / 10; V_kN = (loadVal * L) / 2; }
+                else if (supportType === 'cantilever') { M_kNm = (loadVal * Math.pow(L, 2)) / 2; V_kN = loadVal * L; }
+            } else {
+                if (supportType === 'simply') { M_kNm = (loadVal * L) / 4; V_kN = loadVal / 2; }
+                else if (supportType === 'continuous') { M_kNm = (loadVal * L) / 5; V_kN = loadVal; }
+                else if (supportType === 'cantilever') { M_kNm = loadVal * L; V_kN = loadVal; }
+            }
+
+            document.getElementById('mu').value = M_kNm.toFixed(2);
+            document.getElementById('vu').value = V_kNm.toFixed(2);
+        }
+
+        function calculateDesign(e) {
+            e.preventDefault();
+
+            let b = parseFloat(document.getElementById('b').value);
+            let h = parseFloat(document.getElementById('h').value);
+            let d = parseFloat(document.getElementById('d').value);
+            let d_prime = parseFloat(document.getElementById('d_prime').value);
+            let cover = parseFloat(document.getElementById('cover').value);
+            let fc = parseFloat(document.getElementById('fc').value);
+            let fy = parseFloat(document.getElementById('fy').value);
+            let Mu_kNm = parseFloat(document.getElementById('mu').value);
+            let Vu_kN = parseFloat(document.getElementById('vu').value);
+            let barDiaBot = parseFloat(document.getElementById('barDiaBot').value);
+            let barDiaTop = parseFloat(document.getElementById('barDiaTop').value);
+            let stirrupDia = parseFloat(document.getElementById('stirrupDia').value);
+            let designType = document.querySelector('input[name="designType"]:checked').value;
+            let supportType = document.querySelector('input[name="supportType"]:checked').value;
+
+            // Check Auto vs Manual
+            let L = parseFloat(document.getElementById('spanL').value);
+            let loadType = document.getElementById('loadType').value;
+            let loadVal = parseFloat(document.getElementById('loadVal').value);
+            let expectedMu = 0;
+            if (!isNaN(L) && !isNaN(loadVal)) {
+                if (loadType === 'udl') {
+                    if (supportType === 'simply') expectedMu = (loadVal * Math.pow(L, 2)) / 8;
+                    else if (supportType === 'continuous') expectedMu = (loadVal * Math.pow(L, 2)) / 10;
+                    else if (supportType === 'cantilever') expectedMu = (loadVal * Math.pow(L, 2)) / 2;
+                } else {
+                    if (supportType === 'simply') expectedMu = (loadVal * L) / 4;
+                    else if (supportType === 'continuous') expectedMu = (loadVal * L) / 5;
+                    else if (supportType === 'cantilever') expectedMu = loadVal * L;
+                }
+            }
+            let isManualInput = (Math.abs(Mu_kNm - expectedMu) > 0.5);
+
+            if (isNaN(b) || isNaN(d) || isNaN(Mu_kNm) || isNaN(Vu_kN)) {
+                document.getElementById('errorAlert').style.display = 'block';
+                document.getElementById('errorAlert').innerText = "ERROR: Invalid inputs.";
+                document.getElementById('finalResults').style.display = 'none';
+                document.getElementById('manualSteps').style.display = 'none';
+                return;
+            } else { document.getElementById('errorAlert').style.display = 'none'; }
+
+            let beta1 = (fc <= 28) ? 0.85 : Math.max(0.65, 0.85 - 0.05 * ((fc - 28) / 7));
+            let Es = 200000; 
+            let phi = 0.9; 
+            let phi_shear = 0.75;
+
+            let Mu = Mu_kNm * 1e6; 
+            let Vu = Vu_kN * 1000; 
+
+            let As_design = 0;
+            let As_prime_design = 0;
+            let a_design = 0;
+            let c_design = 0;
+            let et_design = 0;
+            let isError = false;
+            let errorMsg = "";
+            let reportHTML = "";
+            let shearHTML = ""; 
+
+            let c_max = 0.375 * d; 
+            let a_max = beta1 * c_max;
+            let Mn_max_single = 0.85 * fc * b * a_max * (d - a_max/2);
+            let phiMn_max_single = phi * Mn_max_single;
+
+            // --- BEAM DETAILED CALCULATION STEPS ---
+            reportHTML += `<div class="logic-section"><div class="logic-header"><span>1</span> Input Data & Constants</div><div class="math-block"><div class="math-step"><span class="math-step desc">b</span> <span class="math-step val">${b} mm</span></div><div class="math-step"><span class="math-step desc">d</span> <span class="math-step val">${d} mm</span></div><div class="math-step"><span class="math-step desc">f'c</span> <span class="math-step val">${fc} MPa</span></div><div class="math-step"><span class="math-step desc">fy</span> <span class="math-step val">${fy} MPa</span></div><div class="math-step"><span class="math-step desc">&beta;<sub>1</sub></span> <span class="math-step val">${beta1.toFixed(3)}</span></div><div class="math-step"><span class="math-step desc">Mu</span> <span class="math-step val">${Mu_kNm} kN.m</span></div></div></div>`;
+
+            if (designType === 'single') {
+                if (Mu > phiMn_max_single) {
+                    isError = true;
+                    errorMsg = `ERROR: Moment exceeds Singly Reinforced limit (${(phiMn_max_single/1e6).toFixed(2)} kN.m). Switch to 'Doubly'.`;
+                } else {
+                    let d_sq = d * d;
+                    let denom_Rn = phi * b * d_sq;
+                    let Rn = Mu / denom_Rn;
+                    
+                    reportHTML += `<div class="logic-section"><div class="logic-header"><span>2</span> Required Steel Calculation</div><div class="math-block"><div class="math-formula">Step 1: Calculate R<sub>n</sub></div><div class="math-step"><span class="math-step desc">Formula</span> <span class="math-step val">Rn = Mu / (&phi; b d<sup>2</sup>)</span></div><div class="math-step"><span class="math-step desc">Calc</span> <span class="math-step val">${(Mu/1e6).toFixed(2)}e6 / (0.9 * ${b} * ${d_sq})</span></div><div class="math-step"><span class="math-step desc">Result</span> <span class="math-step val">${Rn.toFixed(2)} MPa</span></div><hr>`;
+                    
+                    let term_in_sqrt = 1 - (2 * Rn) / (0.85 * fc);
+                    reportHTML += `<div class="math-formula">Step 2: Check Sqrt Term</div><div class="math-step"><span class="math-step desc">Formula</span> <span class="math-step val">1 - (2 * Rn) / (0.85 * f'c)</span></div><div class="math-step"><span class="math-step desc">Calc</span> <span class="math-step val">1 - (2 * ${Rn.toFixed(2)}) / (0.85 * ${fc})</span></div><div class="math-step"><span class="math-step desc">Result</span> <span class="math-step val">${term_in_sqrt.toFixed(4)}</span></div><hr>`;
+                    
+                    let rho_single = (0.85 * fc / fy) * (1 - Math.sqrt(term_in_sqrt));
+                    reportHTML += `<div class="math-formula">Step 3: Calculate &rho;</div><div class="math-step"><span class="math-step desc">Formula</span> <span class="math-step val">&rho; = (0.85 f'c / fy)(1 - &radic;term)</span></div><div class="math-step"><span class="math-step desc">Calc</span> <span class="math-step val">${((0.85*fc)/fy).toFixed(3)} * (1 - &radic;${term_in_sqrt.toFixed(4)})</span></div><div class="math-step"><span class="math-step desc">Result</span> <span class="math-step val">${rho_single.toFixed(5)}</span></div><hr>`;
+                    
+                    a_design = (rho_single * b * d * fy) / (0.85 * fc * b);
+                    c_design = a_design / beta1;
+                    As_design = rho_single * b * d;
+
+                    let As_min1 = (0.25 * Math.sqrt(fc) / fy) * b * d;
+                    let As_min2 = (1.4 / fy) * b * d;
+                    let As_min = Math.max(As_min1, As_min2);
+                    if (As_design < As_min) As_design = As_min;
+
+                    et_design = 0.003 * ((d - c_design) / c_design);
+
+                    reportHTML += `<div class="math-formula">Step 4: Steel Area (As)</div><div class="math-step"><span class="math-step desc">As (calc)</span> <span class="math-step val">${(rho_single*b*d).toFixed(1)} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">As (min)</span> <span class="math-step val">${As_min.toFixed(1)} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">Final As</span> <span class="math-step val">${As_design.toFixed(1)} mm&sup2; (${As_design === As_min ? 'Min Controls' : 'Moment Controls'})</span></div></div><div class="decision-box warning"><strong>Design Choice:</strong> As = <u>${As_design.toFixed(1)} mm&sup2;</u></div></div>`;
+                }
+            } else {
+                // Double Reinforced Logic
+                a_design = a_max;
+                c_design = c_max;
+                let Mn1 = 0.85 * fc * b * a_design * (d - a_design/2);
+                let Mn_req = Mu / phi;
+                let Mn2 = Mn_req - Mn1;
+
+                let es_prime = 0.003 * (c_design - d_prime) / c_design;
+                let ey = fy / Es;
+                let fs_prime = fy;
+                let noteYield = "Yields";
+                if (es_prime < ey) { fs_prime = es_prime * Es; noteYield = "Does NOT Yield"; }
+
+                As_prime_design = Mn2 / (fs_prime * (d - d_prime));
+                let As1 = (0.85 * fc * b * a_design) / fy;
+                let As2 = (As_prime_design * fs_prime) / fy; 
+                As_design = As1 + As2;
+                et_design = 0.005; 
+
+                reportHTML += `<div class="logic-section"><div class="logic-header"><span>2</span> Double Reinforcement Analysis</div><div class="math-block"><div class="math-step"><span class="math-step desc">Mn1 (Concrete)</span> <span class="math-step val">${(Mn1/1e6).toFixed(2)} kN.m</span></div><div class="math-step"><span class="math-step desc">Mn_req</span> <span class="math-step val">${(Mn_req/1e6).toFixed(2)} kN.m</span></div><div class="math-step"><span class="math-step desc">Mn2 (Steel)</span> <span class="math-step val">${(Mn2/1e6).toFixed(2)} kN.m</span></div><div class="math-step"><span class="math-step desc">fs' (Comp. Steel)</span> <span class="math-step val">${fs_prime.toFixed(1)} MPa (${noteYield})</span></div><div class="math-step"><span class="math-step desc">As' (req)</span> <span class="math-step val">${As_prime_design.toFixed(1)} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">As (req total)</span> <span class="math-step val">${As_design.toFixed(1)} mm&sup2;</span></div></div><div class="decision-box"><strong>Result:</strong> Required As = ${As_design.toFixed(1)} mm²</div></div>`;
+            }
+
+            // Beam Shear Detailed
+            let Vc = 0.17 * Math.sqrt(fc) * b * d;
+            let phiVc = phi_shear * Vc;
+            let s_final = 0;
+            let stirrupText = "";
+            let Av = 2 * ((Math.PI * Math.pow(stirrupDia, 2)) / 4); 
+            let s_min_calc = (Av * fy) / (0.062 * Math.sqrt(fc) * b);
+            let s_max_geo = Math.min(d/2, 600);
+
+            if (Vu > 0.5 * phiVc) {
+                let Vs_calc = (Vu / phi_shear) - Vc;
+                let s_strength = (Av * fy * d) / Vs_calc;
+                let s_max_strength = (Vs_calc <= 0.33 * Math.sqrt(fc) * b * d) ? Math.min(d/2, 600) : Math.min(d/4, 300);
+                let s_proposed = Math.min(s_strength, s_max_strength, s_min_calc);
+                s_final = Math.floor(s_proposed / 25) * 25;
+                if (s_final < 50) s_final = 50;
+                stirrupText = `Use ${stirrupDia}mm @ ${s_final} mm c/c`;
+                shearHTML += `<div class="logic-section"><div class="logic-header"><span>3</span> Shear Design (Required)</div><div class="math-block"><div class="math-step"><span class="math-step desc">Vc</span> <span class="math-step val">0.17&radic;f'c bd = ${(Vc/1000).toFixed(2)} kN</span></div><div class="math-step"><span class="math-step desc">Vs (req)</span> <span class="math-step val">(Vu/&phi; - Vc) = ${(Vs_calc/1000).toFixed(2)} kN</span></div><div class="math-step"><span class="math-step desc">s (strength)</span> <span class="math-step val">Av fy d / Vs = ${s_strength.toFixed(1)} mm</span></div><div class="math-step"><span class="math-step desc">s (min area)</span> <span class="math-step val">Av fy / 0.062&radic;f'c b = ${s_min_calc.toFixed(1)} mm</span></div><div class="math-step"><span class="math-step desc">Selected s</span> <span class="math-step val">${s_final} mm</span></div></div></div>`;
+            } else {
+                s_final = Math.min(s_min_calc, s_max_geo);
+                s_final = Math.floor(s_final / 25) * 25; 
+                if(s_final > d/2) s_final = Math.floor((d/2)/25)*25;
+                stirrupText = `Use ${stirrupDia}mm @ ${s_final} mm c/c (Min)`;
+                shearHTML += `<div class="logic-section"><div class="logic-header"><span>3</span> Shear Design (Minimum)</div><div class="math-block"><div class="math-step"><span class="math-step desc">Vc</span> <span class="math-step val">${(Vc/1000).toFixed(2)} kN</span></div><div class="math-step"><span class="math-step desc">Need Stirrups?</span> <span class="math-step val">NO</span></div><div class="math-step"><span class="math-step desc">s (min area)</span> <span class="math-step val">${s_min_calc.toFixed(1)} mm</span></div><div class="math-step"><span class="math-step desc">Selected s</span> <span class="math-step val">${s_final} mm</span></div></div></div>`;
+            }
+
+            // Final Proof (Beam)
+            let areaOneBot = (Math.PI * Math.pow(barDiaBot, 2)) / 4;
+            let numBarsBot = Math.ceil(As_design / areaOneBot);
+            let As_prov_bot = numBarsBot * areaOneBot;
+            let As_prov_top = 0; let numBarsTop = 0;
+            let final_proof_html = "";
+
+            if (designType === 'double') {
+                let areaOneTop = (Math.PI * Math.pow(barDiaTop, 2)) / 4;
+                numBarsTop = Math.ceil(As_prime_design / areaOneTop);
+                As_prov_top = numBarsTop * areaOneTop;
+            }
+
+            let a_prov = 0; let Mn_prov = 0; let phiMn_prov = 0;
+            if (designType === 'single') {
+                a_prov = (As_prov_bot * fy) / (0.85 * fc * b);
+                let c_prov = a_prov / beta1;
+                let et_prov = 0.003 * ((d - c_prov) / c_prov);
+                let phi_prov = (et_prov >= 0.005) ? 0.9 : 0.65 + (et_prov - 0.002) * (250/3);
+                Mn_prov = As_prov_bot * fy * (d - a_prov/2);
+                phiMn_prov = phi_prov * Mn_prov;
+            } else {
+                a_prov = a_max; 
+                let Mn1_prov = 0.85 * fc * b * a_max * (d - a_max/2);
+                let c_prov = a_max / beta1;
+                let es_prime_prov = 0.003 * (c_prov - d_prime) / c_prov;
+                let fy_prime_prov = (es_prime_prov >= (fy/Es)) ? fy : es_prime_prov * Es;
+                let Mn2_prov = As_prov_top * fy_prime_prov * (d - d_prime);
+                Mn_prov = Mn1_prov + Mn2_prov;
+                phiMn_prov = 0.9 * Mn_prov;
+            }
+
+            let isSafe = (phiMn_prov >= Mu);
+            
+            final_proof_html = `<div class="logic-section" style="border-bottom: none;"><div class="logic-header" style="color:var(--success);"><span>4</span> Final Verification</div><div class="decision-box" style="background-color: ${isSafe ? '#e8f6f3' : '#fadbd8'}; border-color: ${isSafe ? '#a2d9ce' : '#e74c3c'}; color: ${isSafe ? '#0e6251' : '#c0392b'}"><strong>Bars:</strong> Bot: ${numBarsBot}-Ø${barDiaBot}mm (As=${As_prov_bot.toFixed(0)}mm²) <br>${designType==='double' ? `Top: ${numBarsTop}-Ø${barDiaTop}mm (As'=${As_prov_top.toFixed(0)}mm²)` : ''}</div><div class="math-block"><div class="math-step"><span class="math-step desc">Mn (Provided)</span> <span class="math-step val">${(Mn_prov/1e6).toFixed(2)} kN.m</span></div><div class="math-step"><span class="math-step desc">&phi;Mn (Capacity)</span> <span class="math-step val">${(phiMn_prov/1e6).toFixed(2)} kN.m</span></div></div><div class="decision-box" style="background-color: ${isSafe ? '#d5f5e3' : '#f9e79f'}; border: 2px solid ${isSafe ? 'green' : 'red'}; color: black;"><strong>Check:</strong> Mu (${Mu_kNm} kN.m) < ${isSafe ? '>' : '<'} Capacity (${(phiMn_prov/1e6).toFixed(2)} kN.m)<br><strong>${isSafe ? 'SAFE' : 'FAIL'}</strong></div></div>`;
+
+            document.getElementById('stepContent').innerHTML = reportHTML + shearHTML + final_proof_html;
+            document.getElementById('manualSteps').style.display = 'block';
+
+            if (isError) {
+                document.getElementById('errorAlert').style.display = 'block';
+                document.getElementById('errorAlert').innerHTML = errorMsg;
+                document.getElementById('finalResults').style.display = 'none';
+                return; 
+            }
+
+            // Update DOM Beam
+            document.getElementById('resMode').innerText = designType === 'single' ? "Singly Reinforced" : "Doubly Reinforced";
+            if(designType === 'double') {
+                document.getElementById('rowTopBar').style.display = 'table-row';
+                document.getElementById('resAsPrime').innerText = As_prime_design.toFixed(0) + " mm²";
+                document.getElementById('flexureHeader').classList.add('double');
+            } else {
+                document.getElementById('rowTopBar').style.display = 'none';
+                document.getElementById('flexureHeader').classList.remove('double');
+            }
+            document.getElementById('resAsTotal').innerText = As_design.toFixed(0) + " mm²";
+            document.getElementById('resA').innerText = a_design.toFixed(0) + " mm";
+            document.getElementById('resEps').innerText = et_design.toFixed(5) + (et_design < 0.005 ? " (Transition)" : "");
+            
+            let Ld = (3.0 / 40.0) * (fy / Math.sqrt(fc)) * barDiaBot;
+            Ld = Math.ceil(Ld/10)*10;
+            document.getElementById('resLd').innerText = Ld + " mm";
+
+            let bottomBarHTML = `<div style="margin-bottom: 15px;"><div class="big-val">Bottom bar : ${numBarsBot} - Ø${barDiaBot} mm</div><span class="sub-val">(Provided: ${As_prov_bot.toFixed(0)} mm²)</span></div>`;
+            let topBarHTML = "";
+            if (designType === 'double') topBarHTML = `<div><div class="big-val">Top bar: ${numBarsTop} - Ø${barDiaTop} mm</div><span class="sub-val">(Provided: ${As_prov_top.toFixed(0)} mm²)</span></div>`;
+            document.getElementById('barsDisplayArea').innerHTML = bottomBarHTML + topBarHTML;
+
+            let layerDiv = document.getElementById('layerCheckArea');
+            layerDiv.style.display = 'none';
+            let netWidth = b - (2*cover) - (2*stirrupDia);
+            let minSpacing = Math.max(25, barDiaBot);
+            let maxBarsOneLayer = Math.floor((netWidth + minSpacing) / (barDiaBot + minSpacing));
+            if (numBarsBot > maxBarsOneLayer) {
+                 layerDiv.style.display = 'block';
+                 layerDiv.innerHTML = `⚠ <strong>Arrangement Warning:</strong> ${numBarsBot} bars might not fit in 1 layer for width b=${b}mm. Max 1 layer fit: ${maxBarsOneLayer} bars.`;
+            }
+
+            let checkHTML = `<div class="check-status ${isSafe ? 'status-ok' : 'status-no'}">${isSafe ? 'OK' : 'FAIL'}</div><div class="check-details">Mu = ${Mu_kNm.toFixed(2)} kN.m | &phi;M<sub>n</sub> = ${(phiMn_prov/1e6).toFixed(2)} kN.m</div>`;
+            document.getElementById('checkStatus').innerHTML = checkHTML;
+
+            document.getElementById('resVc').innerText = (phiVc/1000).toFixed(0) + " kN";
+            document.getElementById('resVs').innerText = (Vu > 0.5*phiVc) ? ((Vu/phi_shear - Vc)/1000).toFixed(0) + " kN" : "Min Req.";
+            let vsMaxVal = (0.66 * Math.sqrt(fc) * b * d * phi_shear) / 1000;
+            document.getElementById('resVsMax').innerText = vsMaxVal.toFixed(0) + " kN";
+            document.getElementById('resStirrups').innerText = stirrupText;
+
+            document.getElementById('finalResults').style.display = 'block';
+        }
+
+        // ================= BEAM PDF EXPORT LOGIC =================
+        function exportBeamPDF() {
+            // Update Watermark with current date/time
+            const now = new Date();
+            const dateStr = now.toDateString() + ' ' + now.toLocaleTimeString();
+            document.getElementById('beam-watermark-date').innerText = "Date: " + dateStr;
+
+            // Show Watermark temporarily for rendering
+            const watermark = document.getElementById('beam-watermark');
+            const originalDisplay = watermark.style.display;
+            watermark.style.display = 'block';
+
+            const element = document.getElementById('beam-tool');
+            
+            const opt = {
+                margin:       0.5,
+                filename:     `Beam_Design_${Date.now()}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Generate PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Hide watermark again after save
+                watermark.style.display = originalDisplay;
+            });
+        }
+
+
+        // ================= COLUMN LOGIC =================
+        function resetColumnForm() {
+            document.getElementById('colPu').value = 1500;
+            document.getElementById('colMu').value = 0;
+            document.getElementById('colb').value = 300;
+            document.getElementById('colh').value = 300;
+            document.getElementById('colL').value = 3.0;
+            document.getElementById('colCover').value = 40;
+            document.getElementById('colfc').value = 28;
+            document.getElementById('colfy').value = 420;
+            document.getElementById('colBarDia').value = 20;
+            document.getElementById('colTieDia').value = 10;
+            document.getElementById('colRho').value = 0.010;
+            
+            document.getElementById('colFinalResults').style.display = 'none';
+            document.getElementById('colManualSteps').style.display = 'none';
+            document.getElementById('colErrorAlert').style.display = 'none';
+            
+            const canvas = document.getElementById('colCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('colSpacingAlert').style.display = 'none';
+
+            window.scrollTo(0, 0);
+        }
+
+        function drawColumnSection(b, h, numBars, barDia, tieDia, cover) {
+            const canvas = document.getElementById('colCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            canvas.style.width = `${rect.width}px`;
+            canvas.style.height = `${rect.height}px`;
+
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            const padding = 40;
+            const scale = Math.min((rect.width - padding) / b, (rect.height - padding) / h);
+            const drawB = b * scale;
+            const drawH = h * scale;
+            const offsetX = (rect.width - drawB) / 2;
+            const offsetY = (rect.height - drawH) / 2;
+
+            // Draw Cover
+            ctx.fillStyle = '#e0e0e0';
+            ctx.fillRect(offsetX, offsetY, drawB, drawH);
+            
+            // Draw Core
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(offsetX + (cover*scale), offsetY + (cover*scale), drawB - (2*cover*scale), drawH - (2*cover*scale));
+
+            // Draw Ties
+            ctx.strokeStyle = '#2980b9';
+            ctx.lineWidth = 2;
+            const tieInset = cover * scale + (tieDia/2 * scale);
+            ctx.strokeRect(offsetX + tieInset, offsetY + tieInset, drawB - (2*tieInset), drawH - (2*tieInset));
+
+            // Draw Bars (Generic Perimeter Distribution)
+            let positions = [];
+            const perimeter = 2 * (b + h);
+            for(let i=0; i<numBars; i++) {
+                let dist = (perimeter / numBars) * (i + 0.5); 
+                let xPct = 0, yPct = 0;
+                if (dist <= b) { xPct = dist / b; yPct = 0; }
+                else if (dist <= b + h) { xPct = 1; yPct = (dist - b) / h; }
+                else if (dist <= 2*b + h) { xPct = 1 - (dist - (b+h)) / b; yPct = 1; }
+                else { xPct = 0; yPct = 1 - (dist - (2*b+h)) / h; }
+                positions.push({ x: xPct, y: yPct });
+            }
+
+            const barRadius = (barDia / 2) * scale;
+            const coverOffset = cover * scale;
+
+            positions.forEach(pos => {
+                let cx = Math.max(offsetX + coverOffset, Math.min(offsetX + pos.x * drawB, offsetX + drawB - coverOffset));
+                let cy = Math.max(offsetY + coverOffset, Math.min(offsetY + pos.y * drawH, offsetY + drawH - coverOffset));
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, barRadius, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+
+        function calculateColumn(e) {
+            e.preventDefault();
+
+            // --- Inputs ---
+            let Pu_kN = parseFloat(document.getElementById('colPu').value);
+            let Mu_kNm = parseFloat(document.getElementById('colMu').value);
+            let b = parseFloat(document.getElementById('colb').value);
+            let h = parseFloat(document.getElementById('colh').value);
+            let L = parseFloat(document.getElementById('colL').value);
+            let cover = parseFloat(document.getElementById('colCover').value);
+            let fc = parseFloat(document.getElementById('colfc').value);
+            let fy = parseFloat(document.getElementById('colfy').value);
+            let barDia = parseFloat(document.getElementById('colBarDia').value);
+            let tieDia = parseFloat(document.getElementById('colTieDia').value);
+            let colRhoInput = parseFloat(document.getElementById('colRho').value);
+
+            // --- Constants ---
+            let Ag = b * h;
+            let areaOneBar = (Math.PI * Math.pow(barDia, 2)) / 4;
+            let phi = 0.65; // Tied column
+
+            // --- Slenderness ---
+            let r = 0.3 * h; 
+            let k = 1.0; 
+            let kl_over_r = (k * (L * 1000)) / r;
+            let isShort = (kl_over_r <= 34);
+            
+            let slendernessHTML = `<div class="logic-section"><div class="logic-header"><span>1</span> Slenderness Check</div><div class="math-block"><div class="math-step"><span class="math-step desc">kL/r</span> <span class="math-step val">${(k*L*1000/r).toFixed(2)}</span></div><div class="decision-box ${isShort ? '' : 'warning'}">Condition: ${isShort ? 'Short Column (OK)' : 'Slender Column (Warning)'}</div></div></div>`;
+
+            // --- Required Steel Calculation ---
+            let Pn_req_N = (Pu_kN * 1000) / phi;
+            let term_const = 0.68 * fc * Ag;
+            let term_coeff = (0.8 * fy) - (0.68 * fc);
+            let Ast_calc = (Pn_req_N - term_const) / term_coeff;
+            if(Ast_calc < 0) Ast_calc = 0;
+
+            let Ast_by_Rho = colRhoInput * Ag;
+            let Ast_min = 0.01 * Ag;
+            let Ast_final = Math.max(Ast_calc, Ast_by_Rho, Ast_min);
+            
+            let controllingFactor = "";
+            if (Ast_final === Ast_calc) controllingFactor = "Load Controls";
+            else if (Ast_final === Ast_by_Rho) controllingFactor = "Input Ratio Controls";
+            else controllingFactor = "Min Steel Controls";
+
+            // Auto Select Number of Bars (Even Number)
+            let numBarsRaw = Math.ceil(Ast_final / areaOneBar);
+            if (numBarsRaw < 4) numBarsRaw = 4;
+            let numBarsFinal = numBarsRaw;
+            if (numBarsFinal % 2 !== 0) {
+                numBarsFinal += 1;
+            }
+            let Ast_prov = numBarsFinal * areaOneBar;
+
+            // Recalculate Capacity
+            let Pn_prov_N = 0.8 * (0.85 * fc * (Ag - Ast_prov) + fy * Ast_prov);
+            let phiPn_prov_kN = (phi * Pn_prov_N) / 1000;
+            let isSafe = (phiPn_prov_kN >= Pu_kN);
+
+            // TIES DESIGN
+            let maxSpace1 = 16 * barDia;
+            let maxSpace2 = 48 * tieDia;
+            let maxSpace3 = Math.min(b, h);
+            let s_max = Math.min(maxSpace1, maxSpace2, maxSpace3);
+            let s_selected = Math.floor(s_max / 25) * 25;
+            
+            let At_one = (Math.PI * Math.pow(tieDia, 2)) / 4;
+            let Av_two = 2 * At_one;
+            let Av_min_calc = (0.062 * s_selected * Math.min(b,h) * fc) / fy;
+            
+            let tieText = "";
+            if (Av_two >= Av_min_calc) {
+                tieText = `Use Ø${tieDia}mm @ ${s_selected} mm c/c`;
+            } else {
+                let s_req = (Av_two * fy) / (0.062 * Math.min(b,h) * fc);
+                s_req = Math.floor(s_req/25)*25;
+                if(s_req < 50) s_req = 50;
+                tieText = `Use Ø${tieDia}mm @ ${s_req} mm c/c`;
+            }
+
+            // DETAILED REPORT
+            let colReportHTML = slendernessHTML; 
+            
+            colReportHTML += `<div class="logic-section"><div class="logic-header"><span>2</span> Load Analysis</div><div class="math-block"><div class="math-step"><span class="math-step desc">Pu (Factored)</span> <span class="math-step val">${Pu_kN} kN</span></div><div class="math-step"><span class="math-step desc">&phi;</span> <span class="math-step val">0.65</span></div><div class="math-step"><span class="math-step desc">Pn (Nominal Required)</span> <span class="math-step val">Pu / &phi; = ${(Pn_req_N/1000).toFixed(2)} kN</span></div></div></div>`;
+
+            colReportHTML += `<div class="logic-section"><div class="logic-header"><span>3</span> Steel Area Calculation</div><div class="math-block"><div class="math-formula">Step 1: Solve for Ast</div><div class="math-step"><span class="math-step desc">Formula</span> <span class="math-step val">Ast = (Pn - 0.68 f'c Ag) / (0.8 fy - 0.68 f'c)</span></div><div class="math-step"><span class="math-step desc">Ag</span> <span class="math-step val">${b} x ${h} = ${Ag.toLocaleString()} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">Ast (from Load)</span> <span class="math-step val">${Ast_calc.toFixed(1)} mm&sup2;</span></div><hr>`;
+            
+            colReportHTML += `<div class="math-formula">Step 2: Check Input Ratio</div><div class="math-step"><span class="math-step desc">Input &rho;<sub>g</sub></span> <span class="math-step val">${colRhoInput}</span></div><div class="math-step"><span class="math-step desc">Ast (from Ratio)</span> <span class="math-step val">${colRhoInput} * ${Ag} = ${Ast_by_Rho.toFixed(1)} mm&sup2;</span></div><hr>`;
+
+            colReportHTML += `<div class="math-formula">Step 3: Check Min Steel</div><div class="math-step"><span class="math-step desc">Ast (min 1%)</span> <span class="math-step val">${(0.01*Ag).toFixed(1)} mm&sup2;</span></div><hr>`;
+
+            colReportHTML += `<div class="math-formula">Step 4: Selection</div><div class="math-step"><span class="math-step desc">Ast (req)</span> <span class="math-step val"><u>${Ast_final.toFixed(1)} mm&sup2;</u></span></div><div class="math-step"><span class="math-step desc">Control Factor</span> <span class="math-step val" style="color:#e67e22">${controllingFactor}</span></div></div></div>`;
+
+            colReportHTML += `<div class="logic-section"><div class="logic-header"><span>4</span> Bar Selection (Auto)</div><div class="math-block"><div class="math-step"><span class="math-step desc">Bar Dia</span> <span class="math-step val">&Oslash;${barDia} mm</span></div><div class="math-step"><span class="math-step desc">Area of One Bar</span> <span class="math-step val">${areaOneBar.toFixed(1)} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">N (raw calc)</span> <span class="math-step val">${Ast_final.toFixed(1)} / ${areaOneBar.toFixed(1)} = ${numBarsRaw}</span></div><div class="math-step"><span class="math-step desc">Condition</span> <span class="math-step val">Must be Even Number</span></div><div class="math-step"><span class="math-step desc">N (final)</span> <span class="math-step val"><strong>${numBarsFinal} Bars</strong> ${numBarsRaw !== numBarsFinal ? `(Rounded up from ${numBarsRaw})` : ''}</span></div><div class="math-step"><span class="math-step desc">Ast (Provided)</span> <span class="math-step val">${numBarsFinal} * ${areaOneBar.toFixed(1)} = ${Ast_prov.toFixed(1)} mm&sup2;</span></div></div><div class="decision-box warning">Selection: <strong>${numBarsFinal} - &Oslash;${barDia}mm</strong></div></div>`;
+
+            colReportHTML += `<div class="logic-section"><div class="logic-header"><span>5</span> Ties Design</div><div class="math-block"><div class="math-step"><span class="math-step desc">16db</span> <span class="math-step val">${maxSpace1} mm</span></div><div class="math-step"><span class="math-step desc">48dt</span> <span class="math-step val">${maxSpace2} mm</span></div><div class="math-step"><span class="math-step desc">s (min dimension)</span> <span class="math-step val">${Math.min(b,h)} mm</span></div><div class="math-step"><span class="math-step desc">Selected s</span> <span class="math-step val">${s_selected} mm</span></div><div class="math-step"><span class="math-step desc">Av (Provided)</span> <span class="math-step val">${(Av_two).toFixed(1)} mm&sup2;</span></div><div class="math-step"><span class="math-step desc">Av (Min Required)</span> <span class="math-step val">${Av_min_calc.toFixed(1)} mm&sup2;</span></div></div><div class="decision-box">Result: <strong>${tieText}</strong></div></div>`;
+
+            colReportHTML += `<div class="logic-section" style="border-bottom:none;"><div class="logic-header"><span>6</span> Final Capacity Check</div><div class="math-block"><div class="math-step"><span class="math-step desc">Pn (Nominal)</span> <span class="math-step val">0.8 [0.85*${fc}*(${Ag}-${Ast_prov.toFixed(0)}) + ${fy}*${Ast_prov.toFixed(0)}]</span></div><div class="math-step"><span class="math-step desc">Pn</span> <span class="math-step val">${(Pn_prov_N/1000).toFixed(0)} kN</span></div><div class="math-step"><span class="math-step desc">&phi;Pn (Capacity)</span> <span class="math-step val">${(phiPn_prov_kN).toFixed(0)} kN</span></div></div><div class="decision-box" style="background-color: ${isSafe ? '#d5f5e3' : '#f9e79f'}; border: 2px solid ${isSafe ? 'green' : 'red'}; color: black;"><strong>Safety Check:</strong> Demand = ${Pu_kN} kN | Capacity = ${(phiPn_prov_kN).toFixed(0)} kN<br><strong>${isSafe ? 'OK (Capacity > Demand)' : 'FAIL (Capacity < Demand)'}</strong></div></div>`;
+
+            document.getElementById('colStepContent').innerHTML = colReportHTML;
+            document.getElementById('colManualSteps').style.display = 'block';
+
+            drawColumnSection(b, h, numBarsFinal, barDia, tieDia, cover);
+
+            // DOM UPDATES
+            if (!isShort) {
+                document.getElementById('colErrorAlert').style.display = 'block';
+                document.getElementById('colErrorAlert').innerHTML = "Column is Slender. Verify manually.";
+                document.getElementById('colFinalResults').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('colErrorAlert').style.display = 'none';
+            }
+
+            // Table 1: Capacity
+            document.getElementById('colResDim').innerText = b + " x " + h + " mm";
+            document.getElementById('colResSlenderness').innerText = kl_over_r.toFixed(1);
+            document.getElementById('colResCondition').innerHTML = isShort ? '<span style="color:var(--success)">Short</span>' : '<span style="color:var(--danger)">Slender</span>';
+            document.getElementById('colResPn').innerText = (Pn_prov_N/1000).toFixed(0) + " kN";
+            document.getElementById('colResPhiPn').innerText = (phiPn_prov_kN).toFixed(0) + " kN";
+            
+            let checkHTML = `<div class="check-status ${isSafe ? 'status-ok' : 'status-no'}">${isSafe ? 'OK' : 'FAIL'}</div><div class="check-details">Demand = ${Pu_kN} kN | Capacity = ${(phiPn_prov_kN).toFixed(0)} kN</div>`;
+            document.getElementById('colCheckStatus').innerHTML = checkHTML;
+
+            // Table 2: Reinforcement
+            document.getElementById('colResNumBars').innerText = numBarsFinal;
+            document.getElementById('colResBarDia').innerText = barDia + " mm";
+            document.getElementById('colResAst').innerText = Ast_prov.toFixed(0) + " mm²";
+            document.getElementById('colResRho').innerText = (Ast_prov/Ag).toFixed(4);
+            document.getElementById('colResControl').innerText = controllingFactor;
+            document.getElementById('colResBarsText').innerText = `${numBarsFinal} - Ø${barDia} mm`;
+
+            // Spacing Alert
+            let perimeter = 2*(b+h);
+            let avgSpacing = (perimeter/numBarsFinal) - barDia;
+            let spacingAlertHTML = "";
+            if (avgSpacing < 25) {
+                spacingAlertHTML = `<div style="color:var(--danger); font-weight:bold; margin-top:10px;">⚠ Warning: Avg Clear Spacing = ${avgSpacing.toFixed(0)} mm (< 25mm). Increase size or reduce bars.</div>`;
+            }
+            document.getElementById('colSpacingAlert').innerHTML = spacingAlertHTML;
+            document.getElementById('colSpacingAlert').style.display = spacingAlertHTML ? 'block' : 'none';
+
+            // Table 3: Ties
+            document.getElementById('colResAg').innerText = Ag.toLocaleString() + " mm²";
+            document.getElementById('colResTies').innerText = tieText;
+
+            document.getElementById('colFinalResults').style.display = 'block';
+        }
+
+        // ================= COLUMN PDF EXPORT LOGIC =================
+        function exportColumnPDF() {
+            // Update Watermark with current date/time
+            const now = new Date();
+            const dateStr = now.toDateString() + ' ' + now.toLocaleTimeString();
+            document.getElementById('col-watermark-date').innerText = "Date: " + dateStr;
+
+            // Show Watermark temporarily for rendering
+            const watermark = document.getElementById('col-watermark');
+            const originalDisplay = watermark.style.display;
+            watermark.style.display = 'block';
+
+            const element = document.getElementById('col-tool');
+            
+            const opt = {
+                margin:       0.5,
+                filename:     `Column_Design_${Date.now()}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Generate PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Hide watermark again after save
+                watermark.style.display = originalDisplay;
+            });
+        }
+    </script>
+</body>
+</html>
